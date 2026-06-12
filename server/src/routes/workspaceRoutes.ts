@@ -13,8 +13,14 @@ import {
   requireWorkspaceMember,
   requireWorkspaceRole,
 } from '../middleware/workspaceAuth.js';
+import projectRoutes from './projectRoutes.js';
+import taskRoutes from './taskRoutes.js';
 
 const router = Router();
+
+// Nest child resources under workspace routes
+router.use('/:workspaceId/projects', projectRoutes);
+router.use('/:workspaceId/tasks', taskRoutes);
 
 // Protect all workspace routes (requires standard authenticated login session)
 router.use(protect);
