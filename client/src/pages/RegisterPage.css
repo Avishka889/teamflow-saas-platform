@@ -1,0 +1,547 @@
+/* ============================================================
+   RegisterPage.css – Neon-Frosted Obsidian Register Screen
+   ============================================================ */
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(-2deg); }
+}
+
+/* --- Page Container --- */
+.register-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  animation: fadeIn var(--transition-slow) ease-out;
+  overflow: hidden;
+}
+
+/* =========================================
+   LEFT BRANDING PANEL
+   ========================================= */
+.register-branding {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.register-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.register-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.register-shape:nth-child(1) {
+  width: 90px;
+  height: 90px;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  top: 18%;
+  right: 15%;
+  animation: float 7s ease-in-out infinite;
+}
+
+.register-shape:nth-child(2) {
+  width: 35px;
+  height: 35px;
+  background: rgba(139, 92, 246, 0.15);
+  top: 55%;
+  left: 20%;
+  animation: floatReverse 6s ease-in-out infinite 1s;
+}
+
+.register-shape:nth-child(3) {
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  bottom: 25%;
+  right: 25%;
+  animation: float 10s ease-in-out infinite 2s;
+  border-radius: 30%;
+}
+
+.register-shape:nth-child(4) {
+  width: 24px;
+  height: 24px;
+  background: rgba(6, 182, 212, 0.2);
+  top: 40%;
+  left: 65%;
+}
+
+.register-shape:nth-child(5) {
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  top: 70%;
+  right: 55%;
+  animation: floatReverse 8s ease-in-out infinite 0.5s;
+  border-radius: 20%;
+}
+
+.register-branding-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 440px;
+}
+
+.register-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.register-tagline {
+  font-size: 34px;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s both;
+  letter-spacing: -0.04em;
+}
+
+.register-tagline .gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.register-description {
+  font-size: 15px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s both;
+}
+
+.register-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 40px;
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.45s both;
+}
+
+.register-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--transition-base) ease;
+}
+
+.register-feature:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(139, 92, 246, 0.2);
+  transform: translateX(4px);
+}
+
+.register-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.register-feature-icon.violet {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-violet);
+}
+
+.register-feature-icon.cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--accent-cyan);
+}
+
+.register-feature-icon.emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-emerald);
+}
+
+.register-feature-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.register-feature-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* =========================================
+   RIGHT FORM PANEL
+   ========================================= */
+.register-form-panel {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  background: rgba(5, 5, 12, 0.45);
+}
+
+/* Glassmorphism Card */
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  background: var(--bg-surface);
+  border: var(--border-light);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(139, 92, 246, 0.15);
+  animation: slideUp 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s both;
+  position: relative;
+}
+
+.register-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.register-card-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.register-card-header h2 {
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.03em;
+}
+
+.register-card-header p {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+/* --- Form --- */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.register-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.register-form .form-label {
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.register-form .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.register-form .input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition-base) ease;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+
+.register-form .input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.register-form .form-input {
+  width: 100%;
+  padding: 13px 14px 13px 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all var(--transition-base) ease;
+  box-sizing: border-box;
+}
+
+.register-form .form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.register-form .form-input:focus {
+  border-color: var(--accent-violet);
+  background: rgba(12, 13, 33, 0.6);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.register-form .input-wrapper:focus-within .input-icon {
+  color: var(--accent-violet);
+}
+
+.register-form .password-toggle {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-base) ease;
+  z-index: 5;
+}
+
+.register-form .password-toggle:hover {
+  color: var(--text-primary);
+}
+
+.register-form .password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Error Message --- */
+.register-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  color: var(--accent-rose);
+  font-size: 13px;
+  animation: slideUp 0.3s ease-out;
+}
+
+/* --- Validation hint --- */
+.field-error {
+  font-size: 12px;
+  color: var(--accent-rose);
+  margin-top: 2px;
+  padding-left: 2px;
+}
+
+/* --- Submit Button --- */
+.register-button {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-base) ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 4px;
+  box-shadow: 0 8px 24px -6px rgba(139, 92, 246, 0.4);
+}
+
+.register-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.2) 55%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+}
+
+.register-button:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.register-button:hover:not(:disabled) {
+  background: var(--gradient-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -6px rgba(139, 92, 246, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.register-button:active:not(:disabled) {
+  transform: translateY(-0.5px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.register-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.register-button span,
+.register-button svg {
+  position: relative;
+  z-index: 1;
+}
+
+.register-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Spinner */
+.register-button .button-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Footer Link --- */
+.register-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.register-footer a {
+  color: var(--accent-violet);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  transition: all var(--transition-fast) ease;
+}
+
+.register-footer a:hover {
+  color: var(--accent-cyan);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 960px) {
+  .register-page {
+    flex-direction: column;
+  }
+
+  .register-branding {
+    padding: 40px 24px 32px;
+    min-height: auto;
+  }
+
+  .register-tagline {
+    font-size: 26px;
+  }
+
+  .register-features {
+    display: none;
+  }
+
+  .register-form-panel {
+    padding: 0 20px 40px;
+  }
+
+  .register-card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-logo-text {
+    font-size: 22px;
+  }
+
+  .register-tagline {
+    font-size: 22px;
+  }
+
+  .register-description {
+    font-size: 14px;
+  }
+
+  .register-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .register-card-header h2 {
+    font-size: 22px;
+  }
+
+  .register-form .form-input {
+    padding: 12px 12px 12px 40px;
+    font-size: 14px;
+  }
+
+  .register-button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
