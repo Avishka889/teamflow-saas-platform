@@ -1,0 +1,74 @@
+/* TeamFlow Logo — Neon-Frosted Obsidian Logo styles */
+
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+  text-decoration: none;
+  user-select: none;
+}
+
+.logo-container--icon-only {
+  gap: 0;
+}
+
+.logo-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: var(--radius-md, 0.75rem);
+  background: var(--gradient-primary);
+  opacity: 0.3;
+  filter: blur(10px);
+  z-index: 0;
+  transition: opacity var(--transition-base);
+}
+
+.logo-container:hover .logo-icon-wrap::after {
+  opacity: 0.55;
+}
+
+.logo-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  filter: drop-shadow(0 4px 15px rgba(139, 92, 246, 0.45));
+}
+
+.logo-text {
+  font-weight: var(--font-weight-extrabold, 800);
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.logo-container--animated .logo-svg {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.logo-container--animated .logo-icon-wrap::after {
+  animation: logoGlow 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes logoGlow {
+  0%, 100% { opacity: 0.25; transform: scale(1); filter: blur(10px); }
+  50% { opacity: 0.6; transform: scale(1.12); filter: blur(12px); }
+}
+
